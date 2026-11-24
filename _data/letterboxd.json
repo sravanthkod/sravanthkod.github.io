@@ -1,9 +1,33 @@
 {
   "username": "sravanthkod",
   "profile_url": "https://letterboxd.com/sravanthkod/",
-  "fetched_at": "2026-11-17",
-  "film_count": 99,
+  "fetched_at": "2026-11-24",
+  "film_count": 101,
   "films": [
+    {
+      "title": "Aakasamlo Oka Tara",
+      "year": 2026,
+      "rating": 3.5,
+      "like": true,
+      "rewatch": false,
+      "watched": "2026-11-21",
+      "review": "Q: How come DQ get good scripts in TFIA: because ilanti roles mana vallu cheyyaleru kabbati, mana vallaki masculine ga hero dominated movies aythene chestaru. Eppudo long back Raja lo venkatesh gurthukuvachindhi. Director daggara eppadi nuncho script unna DQ kosam Wait chesadu a…",
+      "url": "https://letterboxd.com/sravanthkod/film/aakasamlo-oka-tara/",
+      "month": "November 2026",
+      "poster": "/assets/binge/posters/aakasamlo-oka-tara.jpg"
+    },
+    {
+      "title": "O.M: Operation Mole",
+      "year": 2026,
+      "rating": 3.5,
+      "like": true,
+      "rewatch": false,
+      "watched": "2026-11-21",
+      "review": "1st half chala bagundhi, Interval is a bang, 2nd half writing bagundhi kani execution konchem fail ayyindhi, Forest - Rain fight with Isai BGM is instant chills, Veezha veera vinakunda roju gadavatledhu, one of the best work by sai. Climax jail fight is good. Casting: Mammoty as…",
+      "url": "https://letterboxd.com/sravanthkod/film/om-operation-mole/",
+      "month": "November 2026",
+      "poster": "/assets/binge/posters/om-operation-mole.jpg"
+    },
     {
       "title": "Scene",
       "year": 2026,
