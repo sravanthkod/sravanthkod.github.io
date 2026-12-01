@@ -1,8 +1,8 @@
 {
   "username": "sravanthkod",
   "profile_url": "https://letterboxd.com/sravanthkod/",
-  "fetched_at": "2026-11-24",
-  "film_count": 101,
+  "fetched_at": "2026-12-01",
+  "film_count": 102,
   "films": [
     {
       "title": "Aakasamlo Oka Tara",
@@ -111,6 +111,18 @@
       "url": "https://letterboxd.com/sravanthkod/film/aadarsha-kutumbam-house-no-47-ak47/",
       "month": "November 2026",
       "poster": "/assets/binge/posters/aadarsha-kutumbam-house-no-47-ak47.jpg"
+    },
+    {
+      "title": "Aadarsha Kutumbam House No 47",
+      "year": 2026,
+      "rating": 2.5,
+      "like": false,
+      "rewatch": false,
+      "watched": "2026-11-01",
+      "review": "Okay, First Half bagundhi, second half Assam vellindhi, overall gorintaku padindhi.",
+      "url": "https://letterboxd.com/sravanthkod/film/aadarsha-kutumbam-house-no-47/",
+      "month": "November 2026",
+      "poster": "/assets/binge/posters/aadarsha-kutumbam-house-no-47.jpg"
     },
     {
       "title": "418",
