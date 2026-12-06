@@ -1,0 +1,51 @@
+{%- comment -%}
+  Command palette (⌘K). The index is emitted as JSON so the tiny JS can fuzzy
+  search pages, publications, films and shows without any build dependency.
+{%- endcomment -%}
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" data-cmdk-close></div>
+  <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="cmdk-search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="cmdk-input" type="text" placeholder="Search pages, research, films, shows…"
+             autocomplete="off" spellcheck="false" role="combobox"
+             aria-expanded="true" aria-controls="cmdk-results" aria-autocomplete="list">
+      <kbd class="cmdk-esc">Esc</kbd>
+    </div>
+    <ul class="cmdk-results" id="cmdk-results" role="listbox"></ul>
+    <div class="cmdk-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>⌘K</kbd> toggle</span>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cmdk-data">
+{
+  "items": [
+    {%- assign pages = "Home|/|Research|/research/|Projects|/projects/|Teaching|/teaching/|Service|/others/|Travel|/travel/|Binge|/binge/|Visitors|/visitors/|About|/about/|Updates|/updates/" | split: "|" -%}
+    {%- for i in (0..9) -%}
+      {%- assign idx = i | times: 2 -%}
+      {%- assign ptitle = pages[idx] -%}
+      {%- assign purl = pages[idx | plus: 1] -%}
+      {"title": {{ ptitle | jsonify }}, "subtitle": "Page", "group": "Pages", "url": {{ purl | prepend: site.baseurl | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for pub in site.data.publications -%}
+      {%- assign primary = pub.links | first -%}
+      {%- capture pubsub %}{{ pub.venue }} · {{ pub.year }}{% endcapture -%}
+      {%- if primary and primary.name == "Paper" -%}{%- assign puburl = primary.url -%}{%- else -%}{%- assign puburl = "/research/" | prepend: site.baseurl -%}{%- endif -%}
+      {"title": {{ pub.title | jsonify }}, "subtitle": {{ pubsub | jsonify }}, "group": "Research", "url": {{ puburl | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for film in site.data.letterboxd.films -%}
+      {%- capture filmsub %}{{ film.year }}{% if film.rating > 0 %} · ★{{ film.rating }}{% endif %}{% endcapture -%}
+      {"title": {{ film.title | jsonify }}, "subtitle": {{ filmsub | jsonify }}, "group": "Films", "url": {{ film.url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%},
+    {%- for show in site.data.series.series -%}
+      {%- capture showsub %}{{ show.status_label }} · {{ show.show_status }}{% endcapture -%}
+      {"title": {{ show.title | jsonify }}, "subtitle": {{ showsub | jsonify }}, "group": "TV Shows", "url": {{ show.url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+<script src="{{ '/assets/js/command-palette.js' | prepend: site.baseurl }}" defer></script>

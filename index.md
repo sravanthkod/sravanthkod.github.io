@@ -37,6 +37,26 @@ news_visible: 5
     </div>
   </section>
 
+  <!-- ===================== TERMINAL (easter egg) ===================== -->
+  <section class="terminal-wrap" id="terminal">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="term-dot term-dot-red" aria-hidden="true"></span>
+        <span class="term-dot term-dot-amber" aria-hidden="true"></span>
+        <span class="term-dot term-dot-green" aria-hidden="true"></span>
+        <span class="terminal-title">zsh — sravanth</span>
+      </div>
+      <div class="terminal-body" id="terminal-body" aria-live="polite"></div>
+      <form class="terminal-input-row" id="terminal-form">
+        <span class="terminal-prompt" aria-hidden="true">➜ ~</span>
+        <input id="terminal-input" type="text" aria-label="Terminal input"
+               spellcheck="false" autocomplete="off" autocapitalize="off">
+      </form>
+    </div>
+  </section>
+  <script>window.__siteBase = {{ site.baseurl | jsonify }};</script>
+  <script src="{{ site.baseurl }}/assets/js/terminal.js" defer></script>
+
   <!-- ===================== NEWS ===================== -->
   <section class="section" id="news">
     <div class="section-head">

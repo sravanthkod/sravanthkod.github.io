@@ -22,6 +22,24 @@ order: 2
     <h2>Publications</h2>
   </div>
 
+  <div class="pub-toolbar">
+    <div class="pub-filters" role="group" aria-label="Filter publications">
+      <button type="button" class="pub-filter is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="pub-filter" data-filter="language" aria-pressed="false">Language</button>
+      <button type="button" class="pub-filter" data-filter="vision" aria-pressed="false">Vision</button>
+      <button type="button" class="pub-filter" data-filter="first" aria-pressed="false">First-author</button>
+    </div>
+    <label class="pub-year-wrap">Year
+      <select id="pub-year" class="pub-year">
+        <option value="">All</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="Preprint">Preprint</option>
+      </select>
+    </label>
+    <span class="pub-count" id="pub-count" aria-live="polite"></span>
+  </div>
+
   <div class="pub-list" id="pub-list">
     {% for pub in site.data.publications %}
       {% include publication.html pub=pub %}
@@ -59,3 +77,5 @@ order: 2
     </article>
   </div>
 </section>
+
+<script src="{{ site.baseurl }}/assets/js/research-filter.js" defer></script>

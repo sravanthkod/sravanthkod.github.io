@@ -5,7 +5,7 @@
 {%- assign pub = include.pub -%}
 {%- assign me = "Sravanth Kodavanti" -%}
 {%- assign me_bold = '<strong class="me">Sravanth Kodavanti</strong>' -%}
-<article class="pub" data-topic="{{ pub.topic }}"{% if pub.first_author %} data-first="true"{% endif %}>
+<article class="pub" data-topic="{{ pub.topic }}" data-year="{{ pub.year }}" data-title="{{ pub.title | escape }}" data-authors="{{ pub.authors | escape }}" data-venue="{{ pub.venue_full | default: pub.venue | escape }}"{% if pub.first_author %} data-first="true"{% endif %}>
   {% if pub.image %}
   <div class="pub-thumb">
     <img src="{{ pub.image | prepend: site.baseurl }}" alt="" loading="lazy" decoding="async">
@@ -32,6 +32,11 @@
         {%- assign first_char = l.url | slice: 0 -%}
         <a class="chip" href="{% if first_char == '/' %}{{ l.url | prepend: site.baseurl }}{% else %}{{ l.url }}{% endif %}" target="_blank" rel="noopener">{{ l.name }}</a>
       {% endfor %}
+      <button type="button" class="chip pub-cite">Cite</button>
+    </div>
+    {% else %}
+    <div class="pub-links">
+      <button type="button" class="chip pub-cite">Cite</button>
     </div>
     {% endif %}
   </div>

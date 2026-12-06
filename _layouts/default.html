@@ -16,12 +16,13 @@
       {{ content }}
     </main>
     {% include footer.html %}
+    {% include command-palette.html %}
 
     <script>
       (function () {
         var btn = document.getElementById('theme-toggle');
         var meta = document.querySelector('meta[name="theme-color"]');
-        var chromeColor = { light: '#ffffff', dark: '#0d1117' };
+        var chromeColor = { light: '#F3F0E6', dark: '#1B1A16' };
 
         function apply(theme, persist) {
           document.documentElement.setAttribute('data-theme', theme);
