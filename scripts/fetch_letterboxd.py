@@ -217,6 +217,37 @@ def film_key(film):
     return f"{(film.get('title') or '').lower()}|{film.get('year') or 0}"
 
 
+def norm_title(title):
+    """Lowercase, drop a ' - subtitle' suffix, and strip punctuation so that
+    a film renamed on Letterboxd (e.g. 'Foo - AK47' -> 'Foo') collapses."""
+    text = (title or "").lower()
+    text = re.sub(r"\s*-\s*.*$", "", text)
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def watch_identity(film):
+    """Identity of a single watch. Letterboxd can carry the same film under two
+    slugs after a rename; the review/date/rating (or base title/date/year) stay
+    identical, so they collapse to one card."""
+    if film.get("review"):
+        return ("review", film.get("watched"), film.get("rating"), film.get("review"))
+    return ("title", film.get("watched"), film.get("year"), norm_title(film.get("title")))
+
+
+def dedup_films(films):
+    """Collapse duplicate watches, preferring the freshest (feed/export) record
+    over a stale in-memory one."""
+    kept = {}
+    for film in films:
+        key = watch_identity(film)
+        current = kept.get(key)
+        if current is None:
+            kept[key] = film
+        elif film.get("_fresh") and not current.get("_fresh"):
+            kept[key] = film
+    return list(kept.values())
+
+
 def main():
     username = sys.argv[1] if len(sys.argv) > 1 else "sravanthkod"
     POSTER_DIR.mkdir(parents=True, exist_ok=True)
@@ -227,6 +258,7 @@ def main():
         try:
             prior = json.loads(DATA_PATH.read_text(encoding="utf-8"))
             for film in prior.get("films", []):
+                film["_fresh"] = False
                 films_by_key[film_key(film)] = film
         except Exception as e:
             print(f"  could not read existing data ({e}); starting fresh")
@@ -235,12 +267,17 @@ def main():
     # 2. export CSVs (local only) — full history refresh, then
     # 3. feed — freshest data (likes, posters), so it wins
     for film in parse_export().values():
+        film["_fresh"] = True
         films_by_key[film_key(film)] = film
     export_count = len(films_by_key) - memory_count
     for film in parse_rss(username):
+        film["_fresh"] = True
         films_by_key[film_key(film)] = film
 
-    films = sorted(films_by_key.values(), key=lambda f: f["watched"] or "", reverse=True)
+    films = dedup_films(films_by_key.values())
+    for film in films:
+        film.pop("_fresh", None)
+    films.sort(key=lambda f: f["watched"] or "", reverse=True)
 
     # display month ("September 2026") — the Binge page groups films by it
     for film in films:
