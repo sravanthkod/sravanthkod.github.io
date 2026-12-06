@@ -1027,6 +1027,93 @@ p { margin-bottom: 14px; }
     color: var(--color-text-light);
 }
 
+/* Tabs: pure-CSS radio toggle between Movies and TV Shows */
+.binge-tab-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.binge-tabs {
+    display: flex;
+    gap: 26px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.binge-tab {
+    position: relative;
+    cursor: pointer;
+    padding: 10px 2px 12px;
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    user-select: none;
+    transition: color var(--transition-fast);
+}
+
+.binge-tab:hover { color: var(--color-text); }
+
+/* Animated accent underline on the active tab */
+.binge-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-smooth);
+}
+
+#binge-tab-movies:checked ~ .binge-tabs label[for="binge-tab-movies"],
+#binge-tab-series:checked ~ .binge-tabs label[for="binge-tab-series"] {
+    color: var(--color-accent);
+}
+
+#binge-tab-movies:checked ~ .binge-tabs label[for="binge-tab-movies"]::after,
+#binge-tab-series:checked ~ .binge-tabs label[for="binge-tab-series"]::after {
+    transform: scaleX(1);
+}
+
+#binge-tab-movies:focus-visible ~ .binge-tabs label[for="binge-tab-movies"],
+#binge-tab-series:focus-visible ~ .binge-tabs label[for="binge-tab-series"] {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.binge-tab-panel { display: none; }
+
+#binge-tab-movies:checked ~ .binge-panel-movies,
+#binge-tab-series:checked ~ .binge-panel-series { display: block; }
+
+/* Series section: status chips on the poster wall */
+.series-status {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.6em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 12px;
+    color: #e2e8f0;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.series-status-watching { background: rgba(34, 197, 94, 0.85); color: #04210f; }
+.series-status-paused   { background: rgba(234, 179, 8, 0.85);  color: #241a00; }
+.series-status-dropped  { background: rgba(239, 68, 68, 0.85);  color: #2a0606; }
+
 @media (max-width: 480px) {
     /* 3 posters per row on phones: 96px min fits 3x + gaps in ~330px */
     .binge-grid {

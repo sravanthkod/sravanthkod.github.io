@@ -1,0 +1,272 @@
+{
+  "username": "sravanthkod",
+  "profile_url": "https://seriesgraph.com/u/sravanthkod",
+  "fetched_at": "2026-12-06",
+  "series_count": 24,
+  "series": [
+    {
+      "title": "True Detective",
+      "status": "watching",
+      "status_label": "Watching",
+      "show_status": "Returning Series",
+      "times_completed": 0,
+      "rewatch": false,
+      "added": "2026-12-06",
+      "url": "https://www.themoviedb.org/tv/46648",
+      "poster": "/assets/binge/series/46648.jpg"
+    },
+    {
+      "title": "Adhura",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/201085",
+      "poster": "/assets/binge/series/201085.jpg"
+    },
+    {
+      "title": "Alice in Borderland",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/110316",
+      "poster": "/assets/binge/series/110316.jpg"
+    },
+    {
+      "title": "All of Us Are Dead",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Returning Series",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/99966",
+      "poster": "/assets/binge/series/99966.jpg"
+    },
+    {
+      "title": "Band of Brothers",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-12-03",
+      "url": "https://www.themoviedb.org/tv/4613",
+      "poster": "/assets/binge/series/4613.jpg"
+    },
+    {
+      "title": "Berlin",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/146176",
+      "poster": "/assets/binge/series/146176.jpg"
+    },
+    {
+      "title": "Better Call Saul",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-14",
+      "url": "https://www.themoviedb.org/tv/60059",
+      "poster": "/assets/binge/series/60059.jpg"
+    },
+    {
+      "title": "Breaking Bad",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/1396",
+      "poster": "/assets/binge/series/1396.jpg"
+    },
+    {
+      "title": "Chernobyl",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/87108",
+      "poster": "/assets/binge/series/87108.jpg"
+    },
+    {
+      "title": "Dark",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/70523",
+      "poster": "/assets/binge/series/70523.jpg"
+    },
+    {
+      "title": "Death Note",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/13916",
+      "poster": "/assets/binge/series/13916.jpg"
+    },
+    {
+      "title": "Farzi",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Returning Series",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-19",
+      "url": "https://www.themoviedb.org/tv/132117",
+      "poster": "/assets/binge/series/132117.jpg"
+    },
+    {
+      "title": "Game of Thrones",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/1399",
+      "poster": "/assets/binge/series/1399.jpg"
+    },
+    {
+      "title": "Money Heist",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/71446",
+      "poster": "/assets/binge/series/71446.jpg"
+    },
+    {
+      "title": "Parasyte: The Grey",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/208825",
+      "poster": "/assets/binge/series/208825.jpg"
+    },
+    {
+      "title": "Pluribus",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Returning Series",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/225171",
+      "poster": "/assets/binge/series/225171.jpg"
+    },
+    {
+      "title": "Squid Game",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/93405",
+      "poster": "/assets/binge/series/93405.jpg"
+    },
+    {
+      "title": "Stranger Things",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/66732",
+      "poster": "/assets/binge/series/66732.jpg"
+    },
+    {
+      "title": "Suzhal - The Vortex",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Returning Series",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/200861",
+      "poster": "/assets/binge/series/200861.jpg"
+    },
+    {
+      "title": "The Haunting of Hill House",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/72844",
+      "poster": "/assets/binge/series/72844.jpg"
+    },
+    {
+      "title": "The Vampire Diaries",
+      "status": "completed",
+      "status_label": "Completed",
+      "show_status": "Ended",
+      "times_completed": 1,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/18165",
+      "poster": "/assets/binge/series/18165.jpg"
+    },
+    {
+      "title": "Mirzapur",
+      "status": "paused",
+      "status_label": "Paused",
+      "show_status": "Returning Series",
+      "times_completed": 0,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/84105",
+      "poster": "/assets/binge/series/84105.jpg"
+    },
+    {
+      "title": "The Originals",
+      "status": "paused",
+      "status_label": "Paused",
+      "show_status": "Ended",
+      "times_completed": 0,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/46896",
+      "poster": "/assets/binge/series/46896.jpg"
+    },
+    {
+      "title": "FROM",
+      "status": "dropped",
+      "status_label": "Dropped",
+      "show_status": "Returning Series",
+      "times_completed": 0,
+      "rewatch": false,
+      "added": "2026-11-18",
+      "url": "https://www.themoviedb.org/tv/124364",
+      "poster": "/assets/binge/series/124364.jpg"
+    }
+  ]
+}
