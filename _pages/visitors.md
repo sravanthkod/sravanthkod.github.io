@@ -45,4 +45,4 @@ description: "Where readers of this site come from — a live world map."
 
 <script src="/assets/travel/vendor/d3.min.js" defer></script>
 <script src="/assets/travel/vendor/topojson-client.min.js" defer></script>
-<script src="/assets/visitors/visitors.js" defer></script>
+<script src="{{ "/assets/visitors/visitors.js" | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}" defer></script>

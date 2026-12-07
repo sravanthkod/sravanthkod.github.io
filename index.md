@@ -34,7 +34,7 @@ news_visible: 5
     </div>
 
     <div class="hero-photo">
-      <img src="{{ site.baseurl }}/assets/sravanth_profile_3.jpeg" alt="Sravanth Kodavanti" width="320" height="320">
+      <img src="{{ site.baseurl }}/assets/sravanth_profile_anime.png" alt="Sravanth Kodavanti" width="320" height="320">
     </div>
   </section>
 
@@ -56,7 +56,7 @@ news_visible: 5
     </div>
   </section>
   <script>window.__siteBase = {{ site.baseurl | jsonify }};</script>
-  <script src="{{ site.baseurl }}/assets/js/terminal.js" defer></script>
+  <script src="{{ site.baseurl }}/assets/js/terminal.js?v={{ site.time | date: '%s' }}" defer></script>
 
   <!-- ===================== NEWS ===================== -->
   <section class="section" id="news">

@@ -78,4 +78,4 @@ order: 2
   </div>
 </section>
 
-<script src="{{ site.baseurl }}/assets/js/research-filter.js" defer></script>
+<script src="{{ site.baseurl }}/assets/js/research-filter.js?v={{ site.time | date: '%s' }}" defer></script>
