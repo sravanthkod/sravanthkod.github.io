@@ -147,7 +147,6 @@ img { max-width: 100%; height: auto; }
 ::selection { background: rgba(168, 74, 43, 0.20); color: var(--color-text); }
 
 /* Monospace accents — a nod to the Claude Code terminal */
-.brand-mark { font-family: var(--font-mono); }
 .journal-title,
 .journal-count,
 .film-date,
@@ -202,20 +201,6 @@ code, pre, kbd, samp { font-family: var(--font-mono); }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--color-text); font-weight: 700; }
 .brand:hover { color: var(--color-text); }
-.brand-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    font-size: 1em;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: #fff;
-    background: var(--gradient-accent);
-    box-shadow: var(--shadow-sm);
-}
 .brand-name { font-size: 1.02em; letter-spacing: -0.01em; }
 
 .site-nav { display: flex; align-items: center; gap: 2px; }
@@ -1243,6 +1228,77 @@ p { margin-bottom: 14px; }
     color: var(--color-text-light);
 }
 
+.visitors-badge.is-stale {
+    color: var(--color-text-light);
+    border-color: var(--color-border);
+    opacity: 0.6;
+}
+
+.visitors-panel {
+    max-width: 440px;
+    margin: 30px auto 0;
+}
+.visitors-panel-title {
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+.visitors-top {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.visitors-top-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px auto;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9em;
+}
+.visitors-top-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--color-text);
+    text-align: left;
+}
+.visitors-top-bar {
+    height: 7px;
+    border-radius: 5px;
+    background: var(--color-chip-bg);
+    overflow: hidden;
+}
+.visitors-top-fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--gradient-accent);
+}
+.visitors-top-count {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    color: var(--color-text-muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.visitors-status {
+    min-height: 1.2em;
+    margin: 16px 0 0;
+    font-size: 0.8em;
+    color: var(--color-text-light);
+}
+.visitors-status.is-error {
+    color: var(--color-accent-secondary);
+}
+
 @media (pointer: coarse) {
     .visitors-hint { display: block; }
 }
@@ -1522,3 +1578,16 @@ body.cmdk-open { overflow: hidden; }
 
 .pub-cite { font-family: inherit; cursor: pointer; }
 .pub-cite.is-copied { color: #fff; background: var(--gradient-accent); border-color: transparent; }
+
+/* Native-script name under the hero title */
+.hero-name-native {
+    font-family: 'Noto Sans Telugu', var(--font-sans);
+    font-size: 1.35em;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: -2px 0 12px;
+    color: var(--color-accent);
+}
+@media (max-width: 640px) {
+    .hero-name-native { font-size: 1.15em; }
+}

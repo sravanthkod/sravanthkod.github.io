@@ -19,11 +19,23 @@ description: "Where readers of this site come from — a live world map."
   <div class="globe-wrapper visitors-globe" id="visitors-wrapper">
     <canvas id="visitors-canvas"
       {% if site.visitors_api and site.visitors_api != "" %}data-api="{{ site.visitors_api }}"{% endif %}
+      role="img"
       aria-label="World map shaded by visit counts; drag to spin, pinch or double-tap to zoom, tap a country for its count"></canvas>
     <div class="globe-tooltip" id="visitors-tooltip"><strong></strong></div>
   </div>
 
   <p class="visitors-hint">Drag to spin · pinch or double-tap to zoom · tap a country for its count</p>
+
+  <div class="visitors-panel">
+    <h2 class="visitors-panel-title">Top countries</h2>
+    <ol class="visitors-top" id="visitors-top"></ol>
+  </div>
+
+  <p class="visitors-status" id="visitors-status" role="status" aria-live="polite"></p>
+
+  <noscript>
+    <p class="visitors-status">This live map needs JavaScript. Visits are counted anonymously at the network edge.</p>
+  </noscript>
 
   <p class="visitors-note">
     Country comes from the network edge — no cookies, no personal data.

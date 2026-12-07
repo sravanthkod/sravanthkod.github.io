@@ -116,6 +116,5 @@
   // Click anywhere in the terminal focuses the input
   body.addEventListener('click', function () { input.focus(); });
 
-  line('SravanthOS 1.0 — interactive shell', 'term-dim');
-  line("type 'help' and press enter …", 'term-dim');
+  line("Type 'help' to explore.", 'term-dim');
 })();

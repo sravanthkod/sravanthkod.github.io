@@ -15,6 +15,7 @@ news_visible: 5
     <div class="hero-text">
       <p class="hero-eyebrow">Research Engineer</p>
       <h1 class="hero-name">Sravanth Kodavanti</h1>
+      <p class="hero-name-native" lang="te">శ్రావంత్ కొడవంటి</p>
       <p class="hero-role">
         Research Engineer at <a href="https://nava.com/" target="_blank" rel="noopener">Nava</a>
       </p>

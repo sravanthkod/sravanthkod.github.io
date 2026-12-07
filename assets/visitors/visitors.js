@@ -45,6 +45,27 @@
   var zoomAnim = null;         // { from, to, start, dur }
   var tapPick = null;          // { numeric, until } — touch tap inspection
 
+  var maxCount = 1;
+  var lastCountries = null;
+  var lastSuccess = 0;
+  var pollTimer = null;
+  var visible = !document.hidden;
+  var onScreen = true;
+  var rafId = null;
+
+  var statusEl = document.getElementById('visitors-status');
+  var topEl = document.getElementById('visitors-top');
+  var liveEl = document.getElementById('visitors-live');
+
+  // Alpha-2 -> English country name, for places not present in the
+  // low-resolution 110m topology (e.g. Singapore, Malta, small islands).
+  var regionNames = null;
+  try {
+    if (window.Intl && Intl.DisplayNames) {
+      regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+    }
+  } catch (e) { regionNames = null; }
+
   var THEME = {};
   function readTheme() {
     var s = getComputedStyle(document.documentElement);
@@ -117,7 +138,7 @@
       var feat = countryFeats[i];
       var info = byNumeric[String(feat.id)];
       if (!info) continue;
-      var centroid = window.d3.geoCentroid(feat);
+      var centroid = feat._centroid || (feat._centroid = window.d3.geoCentroid(feat));
       if (window.d3.geoDistance(centroid, centerCoords) >= Math.PI / 2) continue;
       var pt = projection(centroid);
       var dx = pt[0] - x, dy = pt[1] - y;
@@ -168,10 +189,6 @@
     ctx.stroke();
 
     var now = performance.now();
-    var max = 1;
-    for (var key in byNumeric) {
-      if (byNumeric[key].count > max) max = byNumeric[key].count;
-    }
 
     for (var i = 0; i < countryFeats.length; i++) {
       var feat = countryFeats[i];
@@ -179,7 +196,7 @@
       if (!info) continue;
       ctx.beginPath();
       pathGenerator(feat);
-      ctx.fillStyle = shade(info.count, max);
+      ctx.fillStyle = shade(info.count, maxCount);
       ctx.fill();
       var picked = tapPick && tapPick.numeric === String(feat.id) && now < tapPick.until;
       if (picked) {
@@ -228,7 +245,7 @@
         }
         var pt2 = null;
         if (feat2) {
-          var centroid2 = window.d3.geoCentroid(feat2);
+          var centroid2 = feat2._centroid || (feat2._centroid = window.d3.geoCentroid(feat2));
           var centerCoords2 = [-rotate[0], -rotate[1]];
           if (window.d3.geoDistance(centroid2, centerCoords2) < Math.PI / 2) {
             pt2 = projection(centroid2);
@@ -249,12 +266,67 @@
 
   // --- Data ---
 
+  function countryName(a2) {
+    var num = iso2[a2];
+    var info = num && byNumeric[num];
+    if (info && info.name && info.name !== '?') return info.name;
+    if (regionNames) {
+      try {
+        var name = regionNames.of(a2);
+        if (name && name !== a2) return name;
+      } catch (e) {}
+    }
+    return a2;
+  }
+
+  function renderTop(countries) {
+    if (!topEl) return;
+    lastCountries = countries;
+    var rows = [];
+    for (var a2 in countries) {
+      if (countries[a2] > 0) rows.push([a2, countries[a2]]);
+    }
+    rows.sort(function (a, b) { return b[1] - a[1]; });
+    rows = rows.slice(0, 5);
+    topEl.innerHTML = '';
+    if (!rows.length) return;
+    var peak = rows[0][1] || 1;
+    rows.forEach(function (row) {
+      var li = document.createElement('li');
+      li.className = 'visitors-top-item';
+
+      var name = document.createElement('span');
+      name.className = 'visitors-top-name';
+      name.textContent = countryName(row[0]);
+
+      var bar = document.createElement('span');
+      bar.className = 'visitors-top-bar';
+      var fill = document.createElement('span');
+      fill.className = 'visitors-top-fill';
+      fill.style.width = Math.max(6, Math.round(row[1] / peak * 100)) + '%';
+      bar.appendChild(fill);
+
+      var val = document.createElement('span');
+      val.className = 'visitors-top-count';
+      val.textContent = Number(row[1]).toLocaleString();
+
+      li.appendChild(name);
+      li.appendChild(bar);
+      li.appendChild(val);
+      topEl.appendChild(li);
+    });
+  }
+
   function ingestStats(data) {
     for (var a2 in data.countries) {
       var numeric = iso2[a2];
       if (numeric && byNumeric[numeric]) {
         byNumeric[numeric].count = data.countries[a2];
       }
+    }
+    maxCount = 1;
+    for (var key in byNumeric) {
+      if (byNumeric[key].count > maxCount) maxCount = byNumeric[key].count;
     }
     var el = document.getElementById('visitors-count');
     if (el) {
@@ -268,14 +340,41 @@
     var n = Object.keys(data.countries).filter(function (k) { return data.countries[k] > 0; }).length;
     var c = document.getElementById('visitors-countries');
     if (c) c.textContent = n + (n === 1 ? ' country' : ' countries');
-    document.getElementById('visitors-live').style.opacity = '1';
+    if (liveEl) {
+      liveEl.style.opacity = '1';
+      liveEl.classList.remove('is-stale');
+    }
+    renderTop(data.countries);
+  }
+
+  function setStatus(msg, isError) {
+    if (!statusEl) return;
+    statusEl.textContent = msg || '';
+    statusEl.classList.toggle('is-error', !!isError);
+  }
+
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    if (!visible || !onScreen) return;
+    pollTimer = setTimeout(poll, 15000);
   }
 
   function poll() {
-    fetch(api + '/stats')
-      .then(function (r) { return r.json(); })
-      .then(ingestStats)
-      .catch(function () {});
+    clearTimeout(pollTimer);
+    if (!visible || !onScreen) return;
+    if (!lastSuccess) setStatus('Loading visitor data…');
+    fetch(api + '/stats', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        lastSuccess = Date.now();
+        setStatus('');
+        ingestStats(data);
+      })
+      .catch(function () {
+        setStatus(lastSuccess ? 'Reconnecting…' : 'Live data is unavailable right now — retrying…', true);
+        if (liveEl) liveEl.classList.add('is-stale');
+      })
+      .then(schedulePoll);
   }
 
   fetch('/assets/visitors/vendor/iso2-numeric.json')
@@ -291,16 +390,30 @@
       for (var i = 0; i < feats.length; i++) {
         var f = feats[i];
         if (!f.id) continue;
+        f._centroid = window.d3.geoCentroid(f);
         countryFeats.push(f);
         byNumeric[String(f.id)] = { name: (f.properties && f.properties.name) || '?', count: 0 };
       }
+      if (lastCountries) renderTop(lastCountries);
     })
     .catch(function () {});
 
-  setInterval(poll, 15000);
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) poll();
+    visible = !document.hidden;
+    if (visible) poll();
+    else clearTimeout(pollTimer);
+    updateLoop();
   });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen && visible) poll();
+      else clearTimeout(pollTimer);
+      updateLoop();
+    }, { threshold: 0 }).observe(wrapper);
+  }
+
   poll();
 
   // --- Zoom ---
@@ -452,6 +565,8 @@
   // --- Frame loop ---
 
   function animate() {
+    rafId = null;
+    if (!visible || !onScreen) return;
     if (zoomAnim) {
       var p = Math.min(1, (performance.now() - zoomAnim.start) / zoomAnim.dur);
       var eased = 1 - Math.pow(1 - p, 3);
@@ -473,10 +588,19 @@
       }
     }
     draw();
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function updateLoop() {
+    if (visible && onScreen) {
+      if (rafId === null) rafId = requestAnimationFrame(animate);
+    } else if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   }
 
   window.addEventListener('resize', resize);
   resize();
-  animate();
+  updateLoop();
 })();
