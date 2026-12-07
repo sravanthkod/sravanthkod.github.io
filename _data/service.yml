@@ -1,6 +1,7 @@
 # Professional service — used by the Home page summary and the Service page.
 
 area_chair:
+  - { venue: "ICASSP 2027", detail: "Main Track" }
   - { venue: "ICASSP 2026", detail: "Main Track" }
 
 reviewer:
