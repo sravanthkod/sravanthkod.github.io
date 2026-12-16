@@ -1,8 +1,8 @@
 ---
 layout: default
 title: null
-description: "Sravanth Kodavanti — Research Engineer at Nava working on AI model inference optimization on GPUs, and MS CS student at Georgia Tech. Previously at Samsung Research (NAS, quantization, pruning for edge AI)."
-keywords: "Sravanth Kodavanti, Research Engineer, Nava, Georgia Tech, AI Inference Optimization, GPU Inference, Model Optimization, Quantization, Edge AI, Samsung Research"
+description: "Sravanth Kodavanti — Research Engineer at Nava working on AI model inference optimization on GPUs, with a growing focus on efficient inference for Physical AI, and MS CS student at Georgia Tech. Previously at Samsung Research (NAS, quantization, pruning for edge AI)."
+keywords: "Sravanth Kodavanti, Research Engineer, Nava, Georgia Tech, AI Inference Optimization, GPU Inference, Model Optimization, Quantization, Edge AI, Physical AI, Samsung Research"
 image: /assets/sravanth_profile_3.jpeg
 news_visible: 5
 ---
@@ -22,7 +22,8 @@ news_visible: 5
 
       <p class="hero-bio">
         I make AI models run <strong>fast and efficiently on GPUs</strong>. At Nava I work on
-        inference optimization for large models; before that I spent two years at
+        inference optimization for large models, with a growing focus on
+        <strong>efficient inference for Physical AI</strong>; before that I spent two years at
         <a href="https://research.samsung.com/sri-b" target="_blank" rel="noopener">Samsung Research</a>
         compressing LLMs, diffusion and image-restoration models for on-device deployment through
         <em>neural architecture search, quantization, pruning and distillation</em>. My work spans

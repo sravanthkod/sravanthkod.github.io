@@ -6,7 +6,7 @@ experience:
     role: Research Engineer
     dates: "Oct 2026 – Present"
     current: true
-    summary: "AI model inference optimization on GPUs."
+    summary: "AI model inference optimization on GPUs; growing focus on efficient inference for Physical AI."
 
   - org: Samsung Research
     url: "https://research.samsung.com/sri-b"
