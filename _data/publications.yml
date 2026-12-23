@@ -82,7 +82,8 @@
   year: 2026
   topic: vision
   image: /assets/LLIE_Meta_Image.png
-  links: []
+  links:
+    - { name: Paper, url: "https://openreview.net/pdf?id=bQJCsaoYby" }
 
 - title: "Mobile-friendly Image De-noising: Hardware Conscious Optimization for Edge Application"
   authors: "Srinivas Miriyala, Sowmya Vajrala, Hitesh Kumar, Sravanth Kodavanti, Vikram N R"

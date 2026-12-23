@@ -28,7 +28,8 @@ news_visible: 5
         compressing LLMs, diffusion and image-restoration models for on-device deployment through
         <em>neural architecture search, quantization, pruning and distillation</em>. My work spans
         both the <a href="{{ site.baseurl }}/research/">vision and language</a> domains, with
-        <strong>10+ papers</strong> at venues like CVPR, ACL and ICASSP and two patents filed.
+        <strong>10+ papers</strong> at venues like CVPR, ACL and ICASSP and
+        <a href="{{ site.baseurl }}/research/#patents">two patents filed</a>.
       </p>
 
       {% include social-links.html %}

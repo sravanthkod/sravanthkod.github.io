@@ -58,10 +58,11 @@ order: 2
       <p>A dynamic sliding window for token-eviction that shrinks the KV cache of LLMs with negligible accuracy loss.</p>
     </article>
     <article class="card">
-      <h3>System and Method for Accelerating On-Device Large Language Model Inference</h3>
+      <h3><a href="https://patents.google.com/patent/US20260397764A1/" target="_blank" rel="noopener">System and Method for Accelerating On-Device Large Language Model Inference</a></h3>
       <p class="card-meta"><strong class="me">Sravanth Kodavanti</strong>, Srinivas Miriyala, Sowmya Vajrala</p>
-      <p class="card-status">Complete specification filed</p>
+      <p class="card-status">Published as US20260397764A1</p>
       <p>A self-speculative decoding technique that improves throughput and reduces latency for on-device LLM inference.</p>
+      <div class="pub-links"><a class="chip" href="https://patents.google.com/patent/US20260397764A1/" target="_blank" rel="noopener">View patent &nearr;</a></div>
     </article>
   </div>
 </section>
