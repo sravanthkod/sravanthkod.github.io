@@ -365,6 +365,15 @@ p { margin-bottom: 14px; }
 .social-link-cv { width: auto; padding: 0 16px; font-size: 0.9em; font-weight: 600; }
 .social-link-cv svg { width: 16px; height: 16px; fill: none; }
 .social-links-compact .social-link { width: 36px; height: 36px; border-radius: 9px; }
+.social-link-email {
+    width: auto;
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+.social-link-email svg { width: 15px; height: 15px; fill: none; }
+.hero .social-links { gap: 8px; }
 
 /* ============================================================
    NEWS

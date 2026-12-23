@@ -33,8 +33,9 @@ title: "Sravanth Kodavanti"
 description: "Research Engineer at Nava | AI Inference Optimization on GPUs, growing focus on Physical AI | MS CS @ Georgia Tech | Ex-Samsung Research"
 full_name: "Sravanth Kodavanti"
 
-email: "ramasravanthkodavanti@gmail.com"
-email2: ""
+email: "ramasravanthkodavanti@gmail.com"        # personal
+email_academic: "rkodavanti3@gatech.edu"         # Georgia Tech
+email_work: "sravanth.kodavanti@nava.com"        # Nava
 
 baseurl: ""                    # no trailing slash
 url: "https://sravanthkod.github.io"
