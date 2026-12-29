@@ -1,9 +1,33 @@
 {
   "username": "sravanthkod",
   "profile_url": "https://letterboxd.com/sravanthkod/",
-  "fetched_at": "2026-12-22",
-  "film_count": 103,
+  "fetched_at": "2026-12-29",
+  "film_count": 105,
   "films": [
+    {
+      "title": "Mookuthi Amman 2",
+      "year": 2026,
+      "rating": 0.5,
+      "like": false,
+      "rewatch": false,
+      "watched": "2026-12-22",
+      "review": "CGI, AI vachu ani anni chotla ruddhakudhadhu 🫪",
+      "url": "https://letterboxd.com/sravanthkod/film/mookuthi-amman-2/",
+      "month": "December 2026",
+      "poster": "/assets/binge/posters/mookuthi-amman-2.jpg"
+    },
+    {
+      "title": "ENE Repeat",
+      "year": 2026,
+      "rating": 3.0,
+      "like": true,
+      "rewatch": false,
+      "watched": "2026-12-21",
+      "review": "1>>2",
+      "url": "https://letterboxd.com/sravanthkod/film/ene-repeat/",
+      "month": "December 2026",
+      "poster": "/assets/binge/posters/ene-repeat.jpg"
+    },
     {
       "title": "Vrushakarma",
       "year": 2026,
