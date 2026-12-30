@@ -12,7 +12,7 @@ experience:
     url: "https://lsi.inc/"
     role: Part-time Research Engineer
     dates: "Aug 2026 – Sep 2026"
-    summary: 'Built a synthetic cyber dataset generation pipeline covering CVEs and vulnerabilities, producing data for SFT, post-training and RL of offense and defense models. Mentor: <a href="https://www.linkedin.com/in/ckhatri" target="_blank" rel="noopener">Chandra Khatri</a>.'
+    summary: 'Built a synthetic cyber dataset generation pipeline covering CVEs and vulnerabilities, producing data for SFT, post-training and RL of offense and defense models. Mentor: <a href="https://shubhamagarwal92.github.io/" target="_blank" rel="noopener">Shubham Agarwal</a>.'
 
   - org: Samsung Research
     url: "https://research.samsung.com/sri-b"
