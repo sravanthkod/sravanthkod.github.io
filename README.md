@@ -28,6 +28,7 @@ Feel free to fork the website. It's the default Jekyll template with minor CSS m
 | Date | Achievement |
 |------|-------------|
 | Oct 2026 | Joined Nava as Research Engineer (AI model inference optimization on GPUs) |
+| Aug 2026 | Part-time Research Engineer at Lean Superintelligence (LSI) — synthetic cyber dataset generation (CVEs and vulnerabilities) for SFT/post-training/RL |
 | Aug 2026 | Started MS in Computer Science at Georgia Tech |
 | Aug 2026 | Paper accepted at ECCV 2026 LoViF Workshop (Oral) |
 | Apr 2026 | Paper accepted at ACL 2026 Findings |

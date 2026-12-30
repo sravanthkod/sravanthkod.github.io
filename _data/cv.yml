@@ -6,7 +6,13 @@ experience:
     role: Research Engineer
     dates: "Oct 2026 – Present"
     current: true
-    summary: "AI model inference optimization on GPUs; growing focus on efficient inference for Physical AI."
+    summary: "AI model inference optimization on GPUs."
+
+  - org: Lean Superintelligence (LSI)
+    url: "https://lsi.inc/"
+    role: Part-time Research Engineer
+    dates: "Aug 2026 – Sep 2026"
+    summary: 'Built a synthetic cyber dataset generation pipeline covering CVEs and vulnerabilities, producing data for SFT, post-training and RL of offense and defense models. Mentor: <a href="https://www.linkedin.com/in/ckhatri" target="_blank" rel="noopener">Chandra Khatri</a>.'
 
   - org: Samsung Research
     url: "https://research.samsung.com/sri-b"
@@ -36,7 +42,7 @@ education:
   - org: Georgia Institute of Technology
     url: "https://www.gatech.edu/"
     role: "MS in Computer Science"
-    detail: "Specialization: Computational Perception &amp; Robotics"
+    detail: "Specialization: Computational Perception &amp; Robotics · Research: efficient inference for Physical AI"
     dates: "Aug 2026 – Present"
     current: true
 
