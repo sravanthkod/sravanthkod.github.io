@@ -33,6 +33,11 @@ news_visible: 5
       </p>
 
       {% include social-links.html %}
+
+      <p class="hero-cta">
+        Whether you're building something ambitious or looking for a researcher to join your lab,
+        I'm always happy to connect — <a href="mailto:{{ site.email }}">feel free to reach out</a>.
+      </p>
     </div>
 
     <div class="hero-photo">
